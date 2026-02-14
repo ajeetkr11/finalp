@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Valentine ❤️</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function App() {
+      const [yesSize, setYesSize] = React.useState(18);
+      const [showLove, setShowLove] = React.useState(false);
+      const [noPos, setNoPos] = React.useState({ x: 0, y: 0 });
+
+      const runAwayNo = () => {
+        setYesSize(prev => prev + 5);
+        const x = Math.random() * 220 - 110;
+        const y = Math.random() * 220 - 110;
+        setNoPos({ x, y });
+      };
+
+      const sayYes = () => {
+        setShowLove(true);
+        setTimeout(() => {
+          document.getElementById("music").play();
+        }, 300);
+      };
+
+      return (
+        <div className="wrapper">
+          {!showLove ? (
+            <div className="card">
+              <h1>Will you be my Valentine? 💖</h1>
+
+              <div className="buttons">
+                <button
+                  className="yes"
+                  style={{ fontSize: yesSize }}
+                  onClick={sayYes}
+                >
+                  Yes 💘
+                </button>
+
+                <button
+                  className="no"
+                  onMouseEnter={runAwayNo}
+                  style={{
+                    transform: `translate(${noPos.x}px, ${noPos.y}px)`
+                  }}
+                >
+                  No 😢
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="card love">
+              <h1>Forever Mine ❤️</h1>
+
+              <img src="teddy.gif" className="gif" />
+
+              <p>
+                You make my world brighter and my heart warmer.  
+                Every smile of yours feels like magic.  
+                I promise to love you today and always 💕
+              </p>
+
+              <img src="photo.jpg" className="photo" />
+
+              <audio id="music" loop>
+                <source src="music.mp3" type="audio/mpeg" />
+              </audio>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
